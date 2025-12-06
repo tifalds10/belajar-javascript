@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="judul">Selamat Datang di Pembelajaran DOM</h1>
+    <h1 id="dom">Belajar DOM dengan Javascript</h1>
+    <h1 id="hi"> Hello My World</h1>
+    <button onclick="ubah()">klik tombol</button>
+    <br><br>
+
+    pilih warna sendiri
+    <input type="color" id="picker" onchange="pilihWarna()">
+    
+    <script>
+        // set warna awal
+        document.getElementById("judul").innerHTML = "Selamat Datang di Pembelajaran DOM!";
+        document.getElementById("dom").style.color = "purple";
+        document.getElementById("judul").style.color = "navy";
+        document.getElementById("hi").style.color = "orange";
+
+
+        // warna otomatis berganti
+        let colors = ["pink", "#A8E6A3", "#A3D8FF", "#ffd9e6", "#D7C4FF"];
+        let index = 0;
+
+        function ubah() {
+            document.getElementById("hi").innerHTML = "Hi I'm tifa, nice to meet you and this is my page!";
+            document.getElementById("hi").style.color = colors[index];
+            document.getElementById("hi").style.fontFamily = "Georgia";
+            index = (index + 1) % colors.length;
+        }
+
+        // pilihan user
+        function pilihWarna() {
+            let warnaDipilih = document.getElementById("picker").value;
+            document.getElementById("hi").style.color = warnaDipilih;
+        }
+    </script>
+</body>
+</html>
